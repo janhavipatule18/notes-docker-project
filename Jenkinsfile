@@ -5,8 +5,7 @@ pipeline {
 
         stage('Checkout Code') {
             steps {
-                git branch: 'main',
-                url: 'https://github.com/janhavipatule18/notes-docker-project.git'
+                git branch: 'main', url: 'https://github.com/janhavipatule18/notes-docker-project.git'
             }
         }
 
@@ -16,22 +15,24 @@ pipeline {
             }
         }
 
-        stage('Stop Old Containers') {
+        stage('Stop Old Container') {
             steps {
-                sh 'docker compose down || true'
+                sh 'docker stop notes-app || true'
+                sh 'docker rm notes-app || true'
             }
         }
 
         stage('Deploy App') {
             steps {
-                sh 'docker compose up -d --build'
+                sh 'docker run -d -p 8000:8000 --name notes-app notes-app'
             }
         }
 
         stage('Verify') {
             steps {
-                sh 'docker ps'
+                sh 'docker ps | grep notes-app || true'
             }
         }
+
     }
 }
