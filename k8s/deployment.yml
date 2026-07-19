@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notes-docker-project-deployment
+  labels:
+    app: notes-docker-project
+  namespace: notes-docker-project
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notes-docker-project
+  template:
+    metadata:
+      labels:
+        app: notes-docker-project
+    spec:
+      containers:
+      - name: notes-docker-project
+        image: notes-app:latest 
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
+
